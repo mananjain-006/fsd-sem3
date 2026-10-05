@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f6f8;
+color: #333;
+}
+
+/* Header */
+
+header {
+background-color: #3949ab;
+color: white;
+padding: 20px 8%;
+}
+
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+header h1 {
+font-size: 26px;
+}
+
+header p {
+font-size: 15px;
+}
+
+/* Main */
+
+main {
+width: 85%;
+max-width: 1000px;
+margin: 35px auto;
+}
+
+/* Introduction */
+
+.intro {
+background-color: white;
+padding: 30px;
+border-radius: 10px;
+text-align: center;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.intro h2 {
+color: #3949ab;
+margin-bottom: 10px;
+}
+
+.intro p {
+color: #666;
+margin-bottom: 25px;
+}
+
+/* Search */
+
+.search-box {
+display: flex;
+max-width: 600px;
+margin: auto;
+}
+
+.search-box input {
+flex: 1;
+padding: 13px;
+border: 1px solid #ccc;
+border-radius: 6px 0 0 6px;
+font-size: 15px;
+outline: none;
+}
+
+.search-box button {
+padding: 13px 22px;
+border: none;
+background-color: #3949ab;
+color: white;
+border-radius: 0 6px 6px 0;
+cursor: pointer;
+}
+
+.search-box button:hover {
+background-color: #283593;
+}
+
+/* Notes */
+
+.notes-section {
+margin-top: 35px;
+}
+
+.notes-section > h2 {
+margin-bottom: 20px;
+color: #333;
+}
+
+.notes-container {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+}
+
+/* Note Card */
+
+.note {
+background-color: white;
+padding: 22px;
+border-radius: 8px;
+border-left: 5px solid #3949ab;
+box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+.note h3 {
+color: #333;
+margin-bottom: 18px;
+font-size: 18px;
+}
+
+.note a {
+text-decoration: none;
+}
+
+.note button {
+padding: 9px 15px;
+border: none;
+background-color: #3949ab;
+color: white;
+border-radius: 5px;
+cursor: pointer;
+}
+
+.note button:hover {
+background-color: #283593;
+}
+
+/* Footer */
+
+footer {
+margin-top: 50px;
+padding: 20px;
+text-align: center;
+background-color: #e8eaf6;
+color: #555;
+font-size: 14px;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+```
+.header-content {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+main {
+    width: 90%;
+}
+
+.notes-container {
+    grid-template-columns: 1fr;
+}
+
+.search-box {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search-box input {
+    border-radius: 6px;
+}
+
+.search-box button {
+    border-radius: 6px;
+}
+```
+
+}
