@@ -17,6 +17,10 @@ const schema = buildSchema(`
         students: [Student]
         student(id: ID!): Student
     }
+
+    type Mutation {
+        addStudent(name: String!, age: Int!, course: String!): Student
+    }
 `);
 
 const students = [
@@ -30,6 +34,18 @@ const root = {
 
     student: ({ id }) => {
         return students.find(s => s.id == id);
+    },
+
+    addStudent: ({ name, age, course }) => {
+        const newStudent = {
+            id: students.length + 1,
+            name,
+            age,
+            course
+        };
+
+        students.push(newStudent);
+        return newStudent;
     }
 };
 
