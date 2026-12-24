@@ -1,18 +1,18 @@
-import express from 'express'
-import fs from 'fs';
 
-const app=express()
-const PORT=3000;
-app.get('/',(req,rev)=>{
-    Fs.readfile (:./index.html',(err,data)=>{
-        
-    if(err){
-            res.status(500).send('error reading file');
-            return ;
+const http = require('http');
 
-        }
-        else{
-            res.send(data);
-        }
-    }
+// Create HTTP server
+const server = http.createServer((req, res) => {
+
+    res.writeHead(200, {
+        'Content-Type': 'text/plain'
+    });
+
+    res.end('Hello World');
+
+});
+
+// Start server
+server.listen(3000, () => {
+    console.log('Server running at http://localhost:3000');
 });
