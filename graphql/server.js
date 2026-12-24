@@ -5,7 +5,6 @@ const { buildSchema } = require('graphql');
 
 const app = express();
 
-// GraphQL Schema
 const schema = buildSchema(`
     type Student {
         id: ID
@@ -16,22 +15,24 @@ const schema = buildSchema(`
 
     type Query {
         students: [Student]
+        student(id: ID!): Student
     }
 `);
 
-// Sample student data
 const students = [
     { id: 1, name: "Rahul", age: 21, course: "B.Tech" },
     { id: 2, name: "Priya", age: 20, course: "BCA" },
     { id: 3, name: "Amit", age: 22, course: "B.Tech" }
 ];
 
-// Resolver
 const root = {
-    students: () => students
+    students: () => students,
+
+    student: ({ id }) => {
+        return students.find(s => s.id == id);
+    }
 };
 
-// GraphQL endpoint
 app.use('/graphql', graphqlHTTP({
     schema: schema,
     rootValue: root,
