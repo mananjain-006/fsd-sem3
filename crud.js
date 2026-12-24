@@ -3,11 +3,18 @@ const fs = require('fs');
 
 // CREATE operation
 fs.writeFileSync('student.txt', 'Name: Manan\nCourse: B.Tech');
-
-console.log("Student file created successfully!");
+console.log("File created successfully!");
 
 // READ operation
-const data = fs.readFileSync('student.txt', 'utf8');
+let data = fs.readFileSync('student.txt', 'utf8');
+console.log("\nOriginal Content:");
+console.log(data);
 
-console.log("Student Details:");
+// UPDATE operation
+fs.appendFileSync('student.txt', '\nCollege: ABES Engineering College');
+console.log("\nFile updated successfully!");
+
+// Read updated content
+data = fs.readFileSync('student.txt', 'utf8');
+console.log("\nUpdated Content:");
 console.log(data);
