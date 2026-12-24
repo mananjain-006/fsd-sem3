@@ -3,37 +3,61 @@ const http = require('http');
 
 const server = http.createServer((req, res) => {
 
-    if (req.method === 'POST' && req.url === '/submit') {
+    // GET request
+    if (req.method === 'GET' && req.url === '/') {
+
+        res.writeHead(200, {
+            'Content-Type': 'application/json'
+        });
+
+        res.end(JSON.stringify({
+            message: 'Welcome to FSD HTTP Server',
+            method: 'GET'
+        }));
+
+    }
+
+    // POST request
+    else if (req.method === 'POST' && req.url === '/submit') {
 
         let body = '';
 
-        // Receive data from client
-        req.on('data', (chunk) => {
+        req.on('data', chunk => {
             body += chunk.toString();
         });
 
-        // Process received data
         req.on('end', () => {
-            console.log("Received Data:", body);
 
-            res.writeHead(200, {
-                'Content-Type': 'text/plain'
+            console.log('Received Data:', body);
+
+            res.writeHead(201, {
+                'Content-Type': 'application/json'
             });
 
-            res.end('POST request received successfully!');
+            res.end(JSON.stringify({
+                message: 'Data submitted successfully',
+                receivedData: body
+            }));
+
         });
 
     }
+
+    // Invalid route
     else {
-        res.writeHead(200, {
-            'Content-Type': 'text/plain'
+
+        res.writeHead(404, {
+            'Content-Type': 'application/json'
         });
 
-        res.end('Welcome to HTTP Server');
+        res.end(JSON.stringify({
+            error: 'Route not found'
+        }));
+
     }
 
 });
 
 server.listen(3000, () => {
-    console.log('Server running on port 3000');
+    console.log('Server running at http://localhost:3000');
 });
