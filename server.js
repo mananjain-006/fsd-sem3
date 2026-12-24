@@ -3,47 +3,37 @@ const http = require('http');
 
 const server = http.createServer((req, res) => {
 
-    console.log("Request:", req.method, req.url);
+    if (req.method === 'POST' && req.url === '/submit') {
 
-    // Home route
-    if (req.url === '/') {
-        res.writeHead(200, {
-            'Content-Type': 'text/html',
-            'X-Powered-By': 'Node.js'
+        let body = '';
+
+        // Receive data from client
+        req.on('data', (chunk) => {
+            body += chunk.toString();
         });
 
-        res.end('<h1>Welcome to Home Page</h1>');
-    }
+        // Process received data
+        req.on('end', () => {
+            console.log("Received Data:", body);
 
-    // About route
-    else if (req.url === '/about') {
-        res.writeHead(200, {
-            'Content-Type': 'text/html'
+            res.writeHead(200, {
+                'Content-Type': 'text/plain'
+            });
+
+            res.end('POST request received successfully!');
         });
 
-        res.end('<h1>About Us</h1><p>FSD Project</p>');
     }
-
-    // Contact route
-    else if (req.url === '/contact') {
-        res.writeHead(200, {
-            'Content-Type': 'text/html'
-        });
-
-        res.end('<h1>Contact Us</h1><p>Contact: student@example.com</p>');
-    }
-
-    // 404 route
     else {
-        res.writeHead(404, {
-            'Content-Type': 'text/html'
+        res.writeHead(200, {
+            'Content-Type': 'text/plain'
         });
 
-        res.end('<h1>404 - Page Not Found</h1>');
+        res.end('Welcome to HTTP Server');
     }
 
 });
 
 server.listen(3000, () => {
-    console.log("Server running on port 3000");
+    console.log('Server running on port 3000');
 });
