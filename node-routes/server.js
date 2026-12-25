@@ -9,12 +9,28 @@ let students = [
 const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'application/json');
 
-    // GET
-    if (req.method === 'GET' && req.url === '/students') {
-        res.statusCode = 200;
-        res.end(JSON.stringify(students));
-    }
+// GET: Fetch all students
+if (req.method === 'GET' && req.url === '/students') {
+    res.statusCode = 200;
+    res.end(JSON.stringify(students));
+}
 
+// GET: Fetch student by ID
+else if (req.method === 'GET' && req.url.startsWith('/students/')) {
+    const id = Number(req.url.split('/')[2]);
+
+    const student = students.find(s => s.id === id);
+
+    if (student) {
+        res.statusCode = 200;
+        res.end(JSON.stringify(student));
+    } else {
+        res.statusCode = 404;
+        res.end(JSON.stringify({
+            message: 'Student not found'
+        }));
+    }
+}
     // POST
     else if (req.method === 'POST' && req.url === '/students') {
         let body = '';
