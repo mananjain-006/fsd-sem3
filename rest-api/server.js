@@ -56,6 +56,45 @@ async function startServer() {
                 });
             }
         });
+        // PUT - Update student by ID
+app.put('/students/:id', async (req, res) => {
+    try {
+        const { ObjectId } = require('mongodb');
+        const { name, age, course } = req.body;
+
+        if (!ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                message: 'Invalid student ID'
+            });
+        }
+
+        const updateData = {};
+
+        if (name !== undefined) updateData.name = name;
+        if (age !== undefined) updateData.age = Number(age);
+        if (course !== undefined) updateData.course = course;
+
+        const result = await students.updateOne(
+            { _id: new ObjectId(req.params.id) },
+            { $set: updateData }
+        );
+
+        if (result.matchedCount === 0) {
+            return res.status(404).json({
+                message: 'Student not found'
+            });
+        }
+
+        res.json({
+            message: 'Student updated successfully!'
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+});
 
         app.listen(3000, () => {
             console.log('REST API running on port 3000');
