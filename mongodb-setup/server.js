@@ -1,4 +1,3 @@
-
 const path = require('path');
 
 require('dotenv').config({
@@ -20,15 +19,14 @@ async function connectDB() {
         const db = client.db('studentDB');
         const students = db.collection('students');
 
-        // Find students older than 20
-        const result = await students.find({
-            age: { $gt: 20 }
-        }).toArray();
+        // Update Rahul's age to 24
+        const result = await students.updateOne(
+            { name: 'Rahul' },
+            { $set: { age: 24 } }
+        );
 
-        console.log('Students older than 20:');
-        console.log(result);
-
-        console.log('Total students found:', result.length);
+        console.log('Matched records:', result.matchedCount);
+        console.log('Modified records:', result.modifiedCount);
 
     } catch (error) {
         console.log('Error:', error.message);
