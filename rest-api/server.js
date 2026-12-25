@@ -95,7 +95,37 @@ app.put('/students/:id', async (req, res) => {
         });
     }
 });
+// DELETE - Delete student by ID
+app.delete('/students/:id', async (req, res) => {
+    try {
+        const { ObjectId } = require('mongodb');
 
+        if (!ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                message: 'Invalid student ID'
+            });
+        }
+
+        const result = await students.deleteOne({
+            _id: new ObjectId(req.params.id)
+        });
+
+        if (result.deletedCount === 0) {
+            return res.status(404).json({
+                message: 'Student not found'
+            });
+        }
+
+        res.json({
+            message: 'Student deleted successfully!'
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+});
         app.listen(3000, () => {
             console.log('REST API running on port 3000');
         });
