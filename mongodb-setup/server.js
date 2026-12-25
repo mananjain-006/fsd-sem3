@@ -19,14 +19,12 @@ async function connectDB() {
         const db = client.db('studentDB');
         const students = db.collection('students');
 
-        // Update Rahul's age to 24
-        const result = await students.updateOne(
-            { name: 'Rahul' },
-            { $set: { age: 24 } }
-        );
+        // Delete student named Karan
+        const result = await students.deleteOne({
+            name: 'Karan'
+        });
 
-        console.log('Matched records:', result.matchedCount);
-        console.log('Modified records:', result.modifiedCount);
+        console.log('Deleted records:', result.deletedCount);
 
     } catch (error) {
         console.log('Error:', error.message);
