@@ -134,3 +134,15 @@ else if (req.method === 'GET' && req.url.startsWith('/students/')) {
 server.listen(5000, () => {
     console.log('Server running at http://localhost:5000');
 });
+
+function validateStudent(student) {
+    if (!student.name || typeof student.name !== 'string') {
+        return 'Name must be a valid string';
+    }
+
+    if (!Number.isInteger(student.age) || student.age <= 0) {
+        return 'Age must be a positive integer';
+    }
+
+    return null;
+}
