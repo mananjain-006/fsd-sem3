@@ -7,6 +7,8 @@ require('dotenv').config({
     path: path.join(__dirname, '../mongodb-setup/.env')
 });
 
+const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017';
+
 const app = express();
 app.use(express.json());
 // Health check route
