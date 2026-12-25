@@ -175,3 +175,19 @@ GitHub: [mananjain-006](https://github.com/mananjain-006)
 
 ---
 
+
+## Prerequisites
+
+Before running this project, install:
+
+- Node.js (LTS version)
+- npm
+- MongoDB Atlas account
+- Git
+
+## Live Deployment Links
+
+- Frontend: https://fsd-sem3.vercel.app/
+- Backend: https://student-management-backend-rusa.onrender.com
+- GitHub: https://github.com/mananjain-006/fsd-sem3
+
