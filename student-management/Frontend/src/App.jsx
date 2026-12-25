@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import Login from './Login';
 
-const API = 'http://localhost:5000/api/students';
+const API = 'https://student-management-backend-rusa.onrender.com/api/students';
 
 function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(
