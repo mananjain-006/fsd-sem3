@@ -18,20 +18,17 @@ async function connectDB() {
         console.log('MongoDB connected successfully!');
 
         const db = client.db('studentDB');
-
         const students = db.collection('students');
 
-        const studentData = [
-            { name: 'Rahul', age: 21, course: 'B.Tech' },
-            { name: 'Aman', age: 22, course: 'BCA' },
-            { name: 'Priya', age: 20, course: 'B.Tech' },
-            { name: 'Neha', age: 23, course: 'MCA' },
-            { name: 'Karan', age: 19, course: 'BBA' }
-        ];
+        // Find students older than 20
+        const result = await students.find({
+            age: { $gt: 20 }
+        }).toArray();
 
-        const result = await students.insertMany(studentData);
+        console.log('Students older than 20:');
+        console.log(result);
 
-        console.log('Students inserted:', result.insertedCount);
+        console.log('Total students found:', result.length);
 
     } catch (error) {
         console.log('Error:', error.message);
