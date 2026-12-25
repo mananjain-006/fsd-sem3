@@ -9,60 +9,99 @@ let students = [
 const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'application/json');
 
-    // GET: Fetch all students
+    // GET
     if (req.method === 'GET' && req.url === '/students') {
+        res.statusCode = 200;
         res.end(JSON.stringify(students));
     }
 
-    // POST: Add a student
+    // POST
     else if (req.method === 'POST' && req.url === '/students') {
         let body = '';
 
-        req.on('data', chunk => {
-            body += chunk;
-        });
+        req.on('data', chunk => body += chunk);
 
         req.on('end', () => {
-            const newStudent = JSON.parse(body);
-            students.push(newStudent);
+            try {
+                const newStudent = JSON.parse(body);
 
-            res.end(JSON.stringify({
-                message: 'Student added successfully',
-                student: newStudent
-            }));
-        });
-    }
+                if (!newStudent.id || !newStudent.name || !newStudent.age) {
+                    res.statusCode = 400;
+                    return res.end(JSON.stringify({
+                        message: 'Missing student details'
+                    }));
+                }
 
-    // PUT: Update a student
-    else if (req.method === 'PUT' && req.url.startsWith('/students/')) {
-        const id = Number(req.url.split('/')[2]);
-        let body = '';
+                if (students.some(s => s.id === newStudent.id)) {
+                    res.statusCode = 409;
+                    return res.end(JSON.stringify({
+                        message: 'Student ID already exists'
+                    }));
+                }
 
-        req.on('data', chunk => {
-            body += chunk;
-        });
-
-        req.on('end', () => {
-            const student = students.find(s => s.id === id);
-
-            if (student) {
-                Object.assign(student, JSON.parse(body));
+                students.push(newStudent);
+                res.statusCode = 201;
                 res.end(JSON.stringify({
-                    message: 'Student updated successfully',
-                    student
+                    message: 'Student added successfully',
+                    student: newStudent
                 }));
-            } else {
-                res.statusCode = 404;
-                res.end(JSON.stringify({ message: 'Student not found' }));
+            } catch (error) {
+                res.statusCode = 400;
+                res.end(JSON.stringify({
+                    message: 'Invalid JSON data'
+                }));
             }
         });
     }
 
-    // DELETE: Remove a student
+    // PUT
+    else if (req.method === 'PUT' && req.url.startsWith('/students/')) {
+        const id = Number(req.url.split('/')[2]);
+        let body = '';
+
+        req.on('data', chunk => body += chunk);
+
+        req.on('end', () => {
+            try {
+                const student = students.find(s => s.id === id);
+
+                if (!student) {
+                    res.statusCode = 404;
+                    return res.end(JSON.stringify({
+                        message: 'Student not found'
+                    }));
+                }
+
+                Object.assign(student, JSON.parse(body));
+                res.statusCode = 200;
+                res.end(JSON.stringify({
+                    message: 'Student updated successfully',
+                    student
+                }));
+            } catch (error) {
+                res.statusCode = 400;
+                res.end(JSON.stringify({
+                    message: 'Invalid JSON data'
+                }));
+            }
+        });
+    }
+
+    // DELETE
     else if (req.method === 'DELETE' && req.url.startsWith('/students/')) {
         const id = Number(req.url.split('/')[2]);
+        const oldLength = students.length;
+
         students = students.filter(s => s.id !== id);
 
+        if (students.length === oldLength) {
+            res.statusCode = 404;
+            return res.end(JSON.stringify({
+                message: 'Student not found'
+            }));
+        }
+
+        res.statusCode = 200;
         res.end(JSON.stringify({
             message: 'Student deleted successfully'
         }));
@@ -70,7 +109,9 @@ const server = http.createServer((req, res) => {
 
     else {
         res.statusCode = 404;
-        res.end(JSON.stringify({ message: 'Route not found' }));
+        res.end(JSON.stringify({
+            message: 'Route not found'
+        }));
     }
 });
 
