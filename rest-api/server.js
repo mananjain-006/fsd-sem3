@@ -9,7 +9,13 @@ require('dotenv').config({
 
 const app = express();
 app.use(express.json());
-
+// Health check route
+app.get('/', (req, res) => {
+    res.status(200).json({
+        message: 'Student REST API is running successfully!',
+        status: 'OK'
+    });
+});
 const uri = process.env.MONGODB_URI;
 
 async function startServer() {
