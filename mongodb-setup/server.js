@@ -10,11 +10,6 @@ const { MongoClient } = require('mongodb');
 const uri = process.env.MONGODB_URI;
 
 async function connectDB() {
-    if (!uri) {
-        console.log('MongoDB URI is missing. Check your .env file.');
-        return;
-    }
-
     const client = new MongoClient(uri);
 
     try {
@@ -24,11 +19,22 @@ async function connectDB() {
 
         const db = client.db('studentDB');
 
-        console.log('Database selected:', db.databaseName);
+        const students = db.collection('students');
+
+        const studentData = [
+            { name: 'Rahul', age: 21, course: 'B.Tech' },
+            { name: 'Aman', age: 22, course: 'BCA' },
+            { name: 'Priya', age: 20, course: 'B.Tech' },
+            { name: 'Neha', age: 23, course: 'MCA' },
+            { name: 'Karan', age: 19, course: 'BBA' }
+        ];
+
+        const result = await students.insertMany(studentData);
+
+        console.log('Students inserted:', result.insertedCount);
 
     } catch (error) {
-        console.log('MongoDB connection failed:', error.message);
-
+        console.log('Error:', error.message);
     } finally {
         await client.close();
     }
