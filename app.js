@@ -1,16 +1,10 @@
-// function add (num1,num2)
-// {
-//   return num1 + num2;
-// }
-// console.log(add(2,1));
-
-// const subtract = (num1,num2) => {
-//     return num1 - num2;
-// }
-// console.log(subtract(10,5));
-function addNum()
+function add (num1,num2)
 {
-    console.log(arguments);
-
+  return num1 + num2;
 }
-addNum(10,15,20);
+console.log(add(2,1));
+
+const subtract = (num1,num2) => {
+    return num1 - num2;
+}
+console.log(subtract(10,5));
